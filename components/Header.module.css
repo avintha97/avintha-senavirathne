@@ -1,0 +1,120 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 0 48px;
+}
+
+.brand {
+  text-decoration: none;
+}
+
+.name {
+  display: block;
+  color: var(--deep);
+  font: 600 23px/1.2 var(--serif);
+}
+
+.role {
+  display: block;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: var(--deep);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 7px;
+}
+
+.links a:hover,
+.links a[aria-current] {
+  text-decoration: underline;
+}
+
+.links a[aria-current] {
+  text-decoration-thickness: 2px;
+}
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menuButton span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 6px auto;
+  background: var(--deep);
+  transition: transform 0.25s;
+}
+
+.menuButton[aria-expanded="true"] span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menuButton[aria-expanded="true"] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+  .nav {
+    padding: 0 32px;
+  }
+
+  .links {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    flex-wrap: wrap;
+    min-height: 68px;
+    padding: 0 24px;
+  }
+
+  .menuButton {
+    display: block;
+  }
+
+  .links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: 12px 0 28px;
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .links a {
+    font: 500 25px/1.2 var(--serif);
+  }
+}

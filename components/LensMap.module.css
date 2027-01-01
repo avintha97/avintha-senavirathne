@@ -1,0 +1,184 @@
+.box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The picture fades into the page: from the left on wide screens, at the bottom on phones. */
+.scene {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent 5%, rgb(0 0 0 / 40%) 16%, #000 32%);
+}
+
+.box[data-size="small"] .scene {
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+.base {
+  position: absolute;
+  max-width: none;
+  filter: brightness(165%) contrast(112%) saturate(125%);
+}
+
+.sea {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+}
+
+.glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  transform: translate(-999px, 0);
+  will-change: transform;
+}
+
+.inside {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.inside img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.place,
+.markerName,
+.markerRole {
+  fill: #fff;
+  stroke: rgb(10 22 18 / 60%);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--sans);
+}
+
+.place {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.markerName {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.markerRole {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.panel {
+  position: absolute;
+  right: 54px;
+  bottom: 16px;
+  left: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.legend,
+.credit,
+.play {
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--deep);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 11px;
+  font: 500 12px/1.3 var(--sans);
+}
+
+.legend strong {
+  font-weight: 600;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+}
+
+.credit {
+  padding: 8px 11px;
+  font: 400 11px/1.4 var(--mono);
+}
+
+.play {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Tablet: no room for the credit line here, so it is only under the page. */
+.box[data-size="medium"] .credit,
+.box[data-size="small"] .credit {
+  display: none;
+}
+
+/* Phone: layer name at the top left, colours at the bottom. */
+.box[data-size="small"] .panel {
+  inset: 10px 12px 8px;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.box[data-size="small"] .legend {
+  gap: 4px 9px;
+  padding: 6px 8px;
+}
+
+.box[data-size="small"] .legend strong {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 10px;
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.box[data-size="small"] .play {
+  top: 10px;
+  right: 10px;
+  bottom: auto;
+}
